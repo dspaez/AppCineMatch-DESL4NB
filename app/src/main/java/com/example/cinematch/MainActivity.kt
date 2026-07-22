@@ -62,6 +62,11 @@ fun CineMatchApp() {
             PantallaCatalogo(navController = navController, viewModel = peliculaViewModel)
         }
 
+        // --- RUTA 3: Ajustes de Usuario ---
+        composable("ajustes") {
+            PantallaAjustes(navController = navController)
+        }
+
         // --- RUTA 2: Los Detalles (Espera un parámetro llamado {id}) ---
         composable("detalles/{id}") { backStackEntry ->
             // Recuperamos el parámetro de la ruta (siempre llega como texto/String)
