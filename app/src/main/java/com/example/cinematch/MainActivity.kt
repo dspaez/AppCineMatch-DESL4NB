@@ -11,6 +11,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -50,8 +51,12 @@ fun CineMatchApp() {
     val database = PeliculaDatabase.getDatabase(context)
     val dao = database.peliculaDao()
 
+    val api = RetrofitClient.api
+
+    val repositorio = remember{ PeliculaRepository(dao,api) }
+
     //Creamos el viewModel usando nuestro factory personalizado para pasarle el DAO
-    val peliculaViewModel: PeliculaViewModel = viewModel(factory = PeliculaViewModelFactory(dao))
+    val peliculaViewModel: PeliculaViewModel = viewModel(factory = PeliculaViewModelFactory(repositorio))
 
 
     // 3. Definimos el mapa y decimos que inicie en "catalogo"
@@ -61,6 +66,12 @@ fun CineMatchApp() {
         composable("catalogo") {
             PantallaCatalogo(navController = navController, viewModel = peliculaViewModel)
         }
+
+        //RUTA  2: CARTELERA
+        composable("cartelera") {
+            PantallaCartelera(navController = navController, viewModel = peliculaViewModel)
+        }
+
 
         // --- RUTA 3: Ajustes de Usuario ---
         composable("ajustes") {
